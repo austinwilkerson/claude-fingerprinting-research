@@ -1,5 +1,7 @@
 # 2026-12-31
 
+- **Population validation follow-up.** Extended the optional universe check to all scenario columns, added regression tests and CI output comparisons, and distinguished S6 clipping from feasibility in the baseline.
+
 - **Cross-track synthesis & repository excellence pass:** Added [`findings/codex/2026-12-31-synthesis.md`](findings/codex/2026-12-31-synthesis.md), rewrote [`README.md`](README.md) for broader clarity with prominent coverage of the Broad High upper bound (`387.42M` uncapped / `338.10M` capped), upgraded [`RESEARCH.md`](RESEARCH.md) (7 mechanism × platform rows with stage confidence) and [`SOURCES.md`](SOURCES.md), updated contributor directory indexes, added optional Fréchet universe-cap validation in [`model.py`](model.py) / [`test_model.py`](test_model.py), and added GitHub Actions CI (`.github/workflows/ci.yml`).
 - **PR #6 merged (Grok Build):** Added sanitized desktop/browser forensic report ([`findings/grok-build/2026-12-31-independent-findings.md`](findings/grok-build/2026-12-31-independent-findings.md)) covering Umber Finch, Glistening Summit removal in `20.10192.1`, Sift beacon evidence, and the unresolved `__ssid` 13-month vs. 4-year cookie discrepancy.
 - **PR #5 merged (Google Antigravity):** Added independent mobile/population/overlap audit ([`findings/antigravity/2026-12-31.md`](findings/antigravity/2026-12-31.md)), [`audit_repro.py`](findings/antigravity/audit_repro.py), 6 regression tests (`test_audit_repro.py`), and root discovery module [`test_antigravity_findings.py`](test_antigravity_findings.py).

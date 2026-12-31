@@ -40,7 +40,7 @@
   <line class="refline" stroke="#fb923c" x1="675.0" y1="82" x2="675.0" y2="475" />
   <text class="axis" style="fill:#fb923c;font-weight:700" x="675.0" y="77" text-anchor="middle">300M</text>
   <line class="refline" stroke="#f43f5e" x1="725.8" y1="82" x2="725.8" y2="475" />
-  <text class="axis" style="fill:#f43f5e;font-weight:700" x="725.8" y="77" text-anchor="middle">338.1M FPS cap</text>
+  <text class="axis" style="fill:#f43f5e;font-weight:700" x="725.8" y="77" text-anchor="middle">338.1M people</text>
   <text class="label" x="263" y="109.2" text-anchor="end">Desktop Umber Finch Only (S1 mid)</text>
   <text class="sublabel" x="263" y="123.2" text-anchor="end">1%–9.9% on assumed 15–50M base</text>
   <rect x="275" y="101.2" width="3.0" height="20" rx="4" fill="#38bdf8" />
@@ -73,12 +73,12 @@
   <text class="sublabel" x="263" y="391.2" text-anchor="end">35% web–mobile overlap</text>
   <rect x="275" y="369.2" width="391.6" height="20" rx="4" fill="#f97316" />
   <text class="val" x="674.6" y="383.7" text-anchor="start">293.72M</text>
-  <text class="label" x="263" y="415.5" text-anchor="end">Broad High (capped at FPS MAU)</text>
-  <text class="sublabel" x="263" y="429.5" text-anchor="end">1:1 people cap at 338.1M deduplicated</text>
+  <text class="label" x="263" y="415.5" text-anchor="end">November monthly people (ref)</text>
+  <text class="sublabel" x="263" y="429.5" text-anchor="end">FPS audience estimate, different unit</text>
   <rect x="275" y="407.5" width="450.8" height="20" rx="4" fill="#fb7185" />
   <text class="val" x="733.8" y="422.0" text-anchor="start">338.10M</text>
-  <text class="label" x="263" y="453.8" text-anchor="end">Broad High (uncapped upper bound)</text>
-  <text class="sublabel" x="263" y="467.8" text-anchor="end">20% overlap; &gt;1 account/person implied</text>
+  <text class="label" x="263" y="453.8" text-anchor="end">Broad High (scenario)</text>
+  <text class="sublabel" x="263" y="467.8" text-anchor="end">20% assumed mobile overlap</text>
   <rect x="275" y="445.8" width="516.6" height="20" rx="4" fill="#ef4444" />
   <text class="val" x="783.6" y="460.3" text-anchor="end">387.42M</text>
   <text class="foot" x="28" y="522">Source: model.py, assumptions.csv, and findings/antigravity/audit_repro.py (2026-12-31). Hypothetical account equivalents; not measured collection.</text>

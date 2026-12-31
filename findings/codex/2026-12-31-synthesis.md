@@ -13,7 +13,7 @@
 | **Sift standing subprocessor status** | **Confirmed (High)** | Independently verified by both tracks on `https://trust.anthropic.com/subprocessors` (fraud and abuse detection; all products except Claude for Government). Desktop config (`s-cdn.anthropic.com`) remains in `20.10192.1`. |
 | **Sift historical desktop beacon & `t=` title** | **Observed Once (Moderate)** | Grok Build track cites David Bellamy's published Sept 2026 macOS Electron cache artifact showing a `1×1` GIF beacon with plaintext `t=` conversation title and ~75 fingerprint parameters (no message bodies). Single artifact; not independently replicated on current builds. |
 | **Mobile first-party tests vs. Mobile Sift** | **Separated / Unquantified** | Anthropic confirms related iOS/Android test code (now disabled, deletion/removal announced) with zero separate OS counts or rates. Neither track has a consented live mobile capture distinguishing native Sift SDK firing on routine sessions from login/WebView triggers. |
-| **Broad High upper bound (`387.42M`)** | **Hypothetical Upper-Bound Scenario (Unverified)** | Represents a high-end scenario (with no assigned probability) if standing Sift runs near-universally across web/desktop and mobile, web–mobile overlap is low (`20%`, near First Page Sage's implied `21%–31%`), and multi-account ratios exceed `1.0` accounts/person. Not empirically measured; exceeds First Page Sage's `338.1M` deduplicated monthly *people* estimate by `+49.32M` under a 1:1 cap. |
+| **Broad High scenario (`387.42M`)** | **Highest modeled row (unverified)** | Represents a high-end scenario (with no assigned probability) if standing Sift runs near-universally across web/desktop and mobile, web–mobile overlap is low (`20%`, near First Page Sage's implied `21%–31%`), and multi-account ratios exceed `1.0` accounts/person. Not empirically measured; exceeds First Page Sage's `338.1M` deduplicated monthly *people* estimate by `+49.32M` under a 1:1 cap. |
 | **Restrictive moderate `44.4M` figure** | **Arithmetically Invalid for Published Inputs** | Both Codex and Antigravity independently verify exact `assumptions.csv` inputs yield `41.1255M` (`41.13M`). Exhaustive checks rule out display rounding (`≤ ±0.1625M`) and subset omissions. |
 | **Thresholds (`250M` / `300M`)** | **Assumption-Dependent** | Holding Broad Moderate inputs fixed (`W=197.43M`, `M=148.14M`), crossing `300M` requires `p ≤ 30.76%` and `250M` requires `p ≤ 64.51%`. Across Antigravity's 30-cell 2D grid, 23/30 cells stay below `250M` and only 3/30 cross `300M`. |
 
@@ -28,7 +28,7 @@
 | Baseline Restrictive (`assumptions.csv`, audited exact) | 12.19 / 41.13 / 86.87 | `model.py`, `results.csv` |
 | `S4` — Hypothetical 13-Day Login-Gated Sift (distinct from Sift's standing window) | 90.67 | `findings/antigravity/audit_repro.py` |
 | Baseline Broad (`assumptions.csv`, exact; `p = 50% / 35% / 20%`) | 178.71 / 293.72 / **387.42** | `model.py`, `results.csv` |
-| Baseline Broad High capped 1:1 at First Page Sage deduplicated MAU (`338.1M`) | 338.10 | `model.py` (`universe=338.1` cap test) |
+| S6 illustrative clipping at the November people estimate | 338.10 | [Antigravity script](../antigravity/audit_repro.py) applies a minimum. The [baseline validator](../../model.py) instead rejects the incompatible inputs. |
 
 ---
 
