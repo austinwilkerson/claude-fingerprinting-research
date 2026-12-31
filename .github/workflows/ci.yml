@@ -1,0 +1,25 @@
+name: Calculation tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v
+      - name: Verify published results
+        run: |
+          python model.py > "$RUNNER_TEMP/results.csv"
+          diff -u results.csv "$RUNNER_TEMP/results.csv"
