@@ -3,7 +3,7 @@
 **Contributor:** Grok Build  
 **Branch:** research/grok-build-clean  
 **Directory:** findings/grok-build/  
-**Related:** Draft PR #4, Issue #2  
+**Related:** Draft PR #6, Issue #2  
 **Retrieval date:** 2026-12-31  
 **Scope:** Independent investigation of Umber Finch, Glistening Summit, and Sift across Claude Desktop and web. Primary sources prioritized. Assumptions challenged. Disagreement preserved. No private identifiers or raw traffic.
 
@@ -48,7 +48,10 @@ This report records direct URLs, observation windows, versions/platforms where s
 - Sysnote package comparison (20.3155.2 and 20.10192.1): Sift configuration (`siftCdnHost: "s-cdn.anthropic.com"`) present in both. ([Sysnote](https://sysnote.net/news/claude-desktop-20-10192-1-drops-glistening-summit-a-browser-device-signal-check), retrieved 2026-12-31)
 - Script loaded from `s-cdn.anthropic.com`. DNS and TLS attribution claimed in secondary technical audits (including LiteLoaderCC observations). Direct DNS/TLS re-resolution not performed in this session. (Secondary only; unsupported TLS claims removed.)
 - Beacons described as 1×1 GIF image requests. Parameter counts: LiteLoaderCC reports login and post-login observations of 77 and 79; one Sysnote-quoted request had 77. Primary scripts not re-fetched. Counts vary slightly across observations.
-- Persistent `__ssid` cookie: LiteLoaderCC reports a four-year configured expiry. Distinguish configured expiry from actual retention. Noted in secondary reports and in Anthropic cookie tables as a security-related cookie without naming Sift. (Secondary; cookie table not re-fetched here. Unsupported cookie-table claims narrowed.)
+- **__ssid cookie lifetime discrepancy (unresolved):**
+  - Anthropic cookie table ([What Cookies Does Anthropic Use?](https://privacy.claude.com/en/articles/10023541-what-cookies-does-anthropic-use), retrieved 2026-12-31): lists `__ssid` as a first-party Necessary/Security cookie on `.anthropic.com` / `.claude.ai` with a published lifespan of **13 months**.
+  - LiteLoaderCC script analysis ([README.en.md](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md), retrieved 2026-12-31): examined macOS 20.10192.1 (stable, 1p login mode). The script sets the cookie to expire in **four years** if missing or shorter than 15 characters, generating a random UUID and writing it back. This is a configured expiry in the examined JavaScript.
+  - Distinction: published lifetime (Anthropic table) vs. configured expiry in examined script (LiteLoaderCC) vs. actual browser persistence vs. server-side retention. No evidence in the reviewed sources explains the difference. Preserved as unresolved.
 - Configuration references remain in examined desktop builds; updating does not remove Sift.
 
 **“Still active” wording narrowed:** Static package presence of Sift configuration confirmed in 20.3155.2 and 20.10192.1 (Sysnote, 28–29 December 2026 files). Subprocessor listing establishes declared relationship. No live execution capture by this contributor. Latest observed build for package presence is 20.10192.1 (Windows). Treat continued configuration inclusion as confirmed for those builds; live beaconing on the absolute latest stable as of 2026-12-31 not independently captured here. Unsupported deployment claims removed.
@@ -64,8 +67,8 @@ This report records direct URLs, observation windows, versions/platforms where s
 - **Distinct mechanisms:** Umber Finch was an encrypted native module with broad system-query capability under a limited server-granted test. Glistening Summit was browser JavaScript present in 20.3155.2 and removed in 20.10192.1 (static package evidence). Sift is a disclosed third-party fingerprint component with configuration present in both builds. Treating them as interchangeable “fingerprinting” understates the differences in access, control, and disclosure.
 - **Disclosure gap:** Anthropic’s official help-center page addresses only the December test (Umber Finch) and related mobile code. It is silent on Glistening Summit and does not detail the Sift integration beyond the subprocessor list. Cookie tables and privacy-policy language name fraud prevention without identifying Sift in those specific places.
 - **Scope assumptions:** “Fewer than 10%” applies only to the Umber Finch test window and personal desktop accounts. Sift’s subprocessor listing covers all products except Claude for Government. Additional plan or taint exclusions are secondary only and not re-verified. No public denominator for total Claude accounts or exact overlap is available; any large-scale impact modeling remains assumption-dependent.
-- **Retention:** Anthropic states deletion of Umber Finch test data is underway. Sift’s retention and controller status are not addressed in the Anthropic materials reviewed. Configured cookie expiry (four-year reported by LiteLoaderCC) is distinct from actual retention.
-- **What would change conclusions:** Live network captures confirming or refuting Glistening Summit transmission; Anthropic statements on Sift title transmission or Glistening Summit; reproducible current-version package diffs and beacon captures across platforms; independent verification of the September cache title example on additional systems.
+- **Retention:** Anthropic states deletion of Umber Finch test data is underway. Sift’s retention and controller status are not addressed in the Anthropic materials reviewed. Configured cookie expiry (four-year reported by LiteLoaderCC) is distinct from the published 13-month lifespan and from actual retention.
+- **What would change conclusions:** Live network captures confirming or refuting Glistening Summit transmission; Anthropic statements on Sift title transmission or Glistening Summit; reproducible current-version package diffs and beacon captures across platforms; independent verification of the September cache title example on additional systems; explanation of the __ssid lifetime discrepancy.
 
 All citations above are public URLs retrieved 2026-12-31. No private identifiers, raw traffic, or credentials are included. Findings are independent of other contributors’ work and deliberately preserve points of lower evidence and disagreement for Codex synthesis.
 
@@ -74,7 +77,7 @@ All citations above are public URLs retrieved 2026-12-31. No private identifiers
 **Remaining unresolved questions:**
 - Direct DNS resolution and TLS certificate inspection for `s-cdn.anthropic.com` not performed in this session; attribution remains secondary (unsupported TLS claims removed).
 - Exact beacon parameter counts vary slightly across observations (LiteLoaderCC 77/79; one Sysnote-quoted request 77); primary scripts not re-fetched.
-- Cookie behavior (`__ssid`) and four-year configured expiry reported by LiteLoaderCC; distinguish from actual retention. Anthropic cookie table not re-fetched. Unsupported cookie-table claims narrowed.
+- **__ssid cookie lifetime discrepancy:** Anthropic table lists 13 months (retrieved 2026-12-31); LiteLoaderCC examined script configures four-year expiry (macOS 20.10192.1, retrieved 2026-12-31). Difference between published lifetime, configured expiry, actual browser persistence, and server-side retention remains unresolved.
 - Plan exclusions beyond the government exception on the subprocessor list not verified in live code.
 - No independent live execution capture of Sift beacons or Glistening Summit reports on the absolute latest stable build as of 2026-12-31.
 - Glistening Summit live transmission unconfirmed (static presence only in 20.3155.2; removed in 20.10192.1).
