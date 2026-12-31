@@ -5,10 +5,14 @@ from decimal import Decimal
 from pathlib import Path
 
 
-def union(web, mobile, overlap):
+def union(web, mobile, overlap, universe=None):
     if not 0 <= overlap <= 1 or mobile * overlap > web:
         raise ValueError("Impossible intersection")
-    return web + mobile * (1 - overlap)
+    result = web + mobile * (1 - overlap)
+    if universe is not None:
+        if universe < max(web, mobile) or result > universe:
+            raise ValueError("Union exceeds common universe cap")
+    return result
 
 
 def rows():
