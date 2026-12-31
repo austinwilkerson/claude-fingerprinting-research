@@ -32,6 +32,8 @@ A major source of confusion in public coverage is treating four very different s
 
 ## The Full Scenario Spectrum
 
+![Full Spectrum of Modeled Exposure](charts/scenario-spectrum.svg)
+
 All figures below are **hypothetical account equivalents in millions** (rounded half up). None are measured counts or assigned probabilities—never sum the Restrictive and Broad columns.
 
 | Scenario | Restrictive Model (M) | Broad Sift Model (M) | What This Scenario Assumes in Plain English |
@@ -50,6 +52,24 @@ All figures below are **hypothetical account equivalents in millions** (rounded 
 
 ---
 
+## Putting These Numbers in Real-World Context
+
+Large numbers like "41 million" or "387 million" are hard to picture in the abstract. Here is how the modeled account-equivalent scenarios compare to familiar real-world populations *(remembering that accounts ≠ unique humans, because one person can hold multiple accounts)*:
+
+![Putting the Numbers in Real-World Context](charts/real-world-scale.svg)
+
+| Modeled Scenario | Account Equivalents | Real-World Population Equivalent |
+|---|---:|---|
+| **Desktop Umber Finch Only (`S1`, mid)** | **1.50M** *(0.15–4.95M)* | Roughly the city of **Philadelphia** (~1.6M) |
+| **Restrictive Moderate (audited)** | **41.13M** | Roughly the entire population of **Canada** (~41M) or **California** (~39.4M) |
+| **Hypothetical 13-Day Login-Gated Sift (`S4`)** | **90.67M** | Larger than **Germany** (~84M); roughly **1 in 4** people in the U.S. |
+| **Broad Low (Sift union)** | **178.71M** | More than **half the population of the United States** (~340M) |
+| **Broad Moderate (Sift, 35% overlap)** | **293.72M** | Larger than **Indonesia** (~281M) and larger than the entire **U.S. adult population** (~265M) |
+| **Broad High (capped at FPS MAU)** | **338.10M** | Roughly **every person in the United States** (~340M) |
+| **Broad High (uncapped upper bound)** | **387.42M** | Larger than the **United States + Canada combined** (~381M), or **~86% of the European Union** (~449M) |
+
+---
+
 ## How the Two Modeling Approaches Work
 
 ### 1. Restrictive Approach (Bottom-Up by Mechanism)
@@ -63,6 +83,9 @@ Assumes third-party Sift is the dominant reach mechanism (`W` web/desktop accoun
 $$\text{Union} = W + M \times (1 - p)$$
 
 where $p$ is the fraction of mobile Sift accounts that also appear in web/desktop Sift.
+
+![How Cross-Platform Overlap Swings the Broad Moderate Estimate](charts/overlap-sensitivity.svg)
+
 - **Why overlap $p$ dominates the headline:** Holding Broad Moderate inputs fixed (`W = 197.43M`, `M = 148.14M`), every **+1 percentage point** of web–mobile overlap removes **1.48M** accounts. Crossing **300M** requires overlap **≤ 30.76%**; crossing **250M** requires overlap **≤ 64.51%**.
 - **Why coverage matters even more:** Across a 30-cell 2D grid varying both coverage and overlap, **23 of 30** cells remain below `250M` (including every case with `≤ 70%` coverage on both platforms), and only **3 of 30** cross `300M`.
 
@@ -96,6 +119,7 @@ No external dependencies—just Python 3.10+ from the repository root:
 ```bash
 python model.py                              # Recompute baseline scenarios from assumptions.csv
 python findings/antigravity/audit_repro.py   # Recompute 44.4M forensics, 2D grids, S2 & S4
+python generate_charts.py                    # Regenerate SVG charts in charts/
 python -m unittest -v                        # Run full suite (baseline + Antigravity regression tests)
 ```
 
