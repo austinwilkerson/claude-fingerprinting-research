@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-label="Broad Moderate Sensitivity to Web-Mobile Overlap">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .panel { fill: #1e293b; stroke: #334155; stroke-width: 1; }
+      .title { font: 700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #f8fafc; }
+      .subtitle { font: 400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #94a3b8; }
+      .label { font: 600 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #e2e8f0; }
+      .sublabel { font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #94a3b8; }
+      .val { font: 700 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #f8fafc; }
+      .axis { font: 500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #94a3b8; }
+      .grid { stroke: #334155; stroke-width: 1; stroke-dasharray: 3,4; }
+      .refline { stroke-width: 1.5; stroke-dasharray: 5,4; }
+      .foot { font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #64748b; }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="900" height="440" rx="12" />
+  <text class="title" x="28" y="38">How Cross-Platform Overlap Swings the Broad Moderate Estimate</text>
+  <text class="subtitle" x="28" y="60">Every +1% of web–mobile overlap removes 1.48M accounts. Crossing 300M requires overlap ≤ 30.8%; crossing 250M requires ≤ 64.5%.</text>
+  <line class="grid" x1="85" y1="370.0" x2="845" y2="370.0" />
+  <text class="axis" x="75" y="374.0" text-anchor="end">180M</text>
+  <line class="grid" x1="85" y1="323.0" x2="845" y2="323.0" />
+  <text class="axis" x="75" y="327.0" text-anchor="end">210M</text>
+  <line class="grid" x1="85" y1="276.0" x2="845" y2="276.0" />
+  <text class="axis" x="75" y="280.0" text-anchor="end">240M</text>
+  <line class="refline" stroke="#facc15" x1="85" y1="260.3" x2="845" y2="260.3" />
+  <text class="axis" style="fill:#facc15;font-weight:700" x="75" y="264.3" text-anchor="end">250M</text>
+  <line class="grid" x1="85" y1="229.0" x2="845" y2="229.0" />
+  <text class="axis" x="75" y="233.0" text-anchor="end">270M</text>
+  <line class="refline" stroke="#fb923c" x1="85" y1="182.0" x2="845" y2="182.0" />
+  <text class="axis" style="fill:#fb923c;font-weight:700" x="75" y="186.0" text-anchor="end">300M</text>
+  <line class="grid" x1="85" y1="135.0" x2="845" y2="135.0" />
+  <text class="axis" x="75" y="139.0" text-anchor="end">330M</text>
+  <line class="grid" x1="85" y1="88.0" x2="845" y2="88.0" />
+  <text class="axis" x="75" y="92.0" text-anchor="end">360M</text>
+  <line class="grid" x1="85.0" y1="88" x2="85.0" y2="370" />
+  <text class="axis" x="85.0" y="388" text-anchor="middle">0%</text>
+  <line class="grid" x1="161.0" y1="88" x2="161.0" y2="370" />
+  <text class="axis" x="161.0" y="388" text-anchor="middle">10%</text>
+  <line class="grid" x1="237.0" y1="88" x2="237.0" y2="370" />
+  <text class="axis" x="237.0" y="388" text-anchor="middle">20%</text>
+  <line class="grid" x1="313.0" y1="88" x2="313.0" y2="370" />
+  <text class="axis" x="313.0" y="388" text-anchor="middle">30%</text>
+  <line class="grid" x1="389.0" y1="88" x2="389.0" y2="370" />
+  <text class="axis" x="389.0" y="388" text-anchor="middle">40%</text>
+  <line class="grid" x1="465.0" y1="88" x2="465.0" y2="370" />
+  <text class="axis" x="465.0" y="388" text-anchor="middle">50%</text>
+  <line class="grid" x1="541.0" y1="88" x2="541.0" y2="370" />
+  <text class="axis" x="541.0" y="388" text-anchor="middle">60%</text>
+  <line class="grid" x1="617.0" y1="88" x2="617.0" y2="370" />
+  <text class="axis" x="617.0" y="388" text-anchor="middle">70%</text>
+  <line class="grid" x1="693.0" y1="88" x2="693.0" y2="370" />
+  <text class="axis" x="693.0" y="388" text-anchor="middle">80%</text>
+  <line class="grid" x1="769.0" y1="88" x2="769.0" y2="370" />
+  <text class="axis" x="769.0" y="388" text-anchor="middle">90%</text>
+  <line class="grid" x1="845.0" y1="88" x2="845.0" y2="370" />
+  <text class="axis" x="845.0" y="388" text-anchor="middle">100%</text>
+  <text class="axis" x="465.0" y="408" text-anchor="middle">Assumed Web–Mobile Overlap (p = % of mobile Sift accounts also on web/desktop)</text>
+  <line x1="85.0" y1="110.6" x2="845.0" y2="342.7" stroke="#f97316" stroke-width="3.5" />
+  <line x1="85.0" y1="122.1" x2="845.0" y2="342.7" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6,4" />
+  <circle cx="318.8" cy="182.0" r="5.5" fill="#fb923c" stroke="#0f172a" stroke-width="2" />
+  <text class="label" style="fill:#fb923c" x="328.8" y="170.0" text-anchor="start">300M cutoff (p = 30.8%)</text>
+  <circle cx="351.0" cy="191.8" r="5.5" fill="#f97316" stroke="#0f172a" stroke-width="2" />
+  <text class="label" style="fill:#f97316" x="363.0" y="207.8" text-anchor="start">Broad Mod (35%: 293.7M)</text>
+  <circle cx="465.0" cy="226.7" r="5.5" fill="#e2e8f0" stroke="#0f172a" stroke-width="2" />
+  <text class="label" style="fill:#e2e8f0" x="475.0" y="216.7" text-anchor="start">50%: 271.5M</text>
+  <circle cx="575.3" cy="260.3" r="5.5" fill="#facc15" stroke="#0f172a" stroke-width="2" />
+  <text class="label" style="fill:#facc15" x="585.3" y="248.3" text-anchor="start">250M cutoff (p = 64.5%)</text>
+  <circle cx="845.0" cy="342.7" r="5.5" fill="#94a3b8" stroke="#0f172a" stroke-width="2" />
+  <text class="label" style="fill:#94a3b8" x="835.0" y="330.7" text-anchor="end">Web only: 197.4M</text>
+  <rect class="panel" x="560" y="96" width="275" height="58" rx="6" />
+  <line x1="574" y1="115" x2="604" y2="115" stroke="#f97316" stroke-width="3.5" />
+  <text class="sublabel" style="fill:#f8fafc" x="614" y="119">Repo Broad Moderate (M = 148.14M)</text>
+  <line x1="574" y1="138" x2="604" y2="138" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6,4" />
+  <text class="sublabel" style="fill:#f8fafc" x="614" y="142">Illustrative 5% dual-OS dedup (140.79M)</text>
+  <text class="foot" x="28" y="424">Formula: Union = W + M × (1 − p), holding W = 197.43M fixed. Overlap p is unmeasured in public sources.</text>
+</svg>

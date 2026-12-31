@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" role="img" aria-label="Full Spectrum of Modeled Claude Account Exposure">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .panel { fill: #1e293b; stroke: #334155; stroke-width: 1; }
+      .title { font: 700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #f8fafc; }
+      .subtitle { font: 400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #94a3b8; }
+      .label { font: 600 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #e2e8f0; }
+      .sublabel { font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #94a3b8; }
+      .val { font: 700 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #f8fafc; }
+      .axis { font: 500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #94a3b8; }
+      .grid { stroke: #334155; stroke-width: 1; stroke-dasharray: 3,4; }
+      .refline { stroke-width: 1.5; stroke-dasharray: 5,4; }
+      .foot { font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #64748b; }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="900" height="540" rx="12" />
+  <text class="title" x="28" y="38">Full Spectrum of Modeled Exposure (Millions of Account Equivalents)</text>
+  <text class="subtitle" x="28" y="60">Why headlines diverge: confirmed 1st-party test ceiling vs. standing 3rd-party Sift scenarios (no probabilities assigned)</text>
+  <line class="grid" x1="275.0" y1="92" x2="275.0" y2="475" />
+  <text class="axis" x="275.0" y="493" text-anchor="middle">0M</text>
+  <line class="grid" x1="341.7" y1="92" x2="341.7" y2="475" />
+  <text class="axis" x="341.7" y="493" text-anchor="middle">50M</text>
+  <line class="grid" x1="408.3" y1="92" x2="408.3" y2="475" />
+  <text class="axis" x="408.3" y="493" text-anchor="middle">100M</text>
+  <line class="grid" x1="475.0" y1="92" x2="475.0" y2="475" />
+  <text class="axis" x="475.0" y="493" text-anchor="middle">150M</text>
+  <line class="grid" x1="541.7" y1="92" x2="541.7" y2="475" />
+  <text class="axis" x="541.7" y="493" text-anchor="middle">200M</text>
+  <line class="grid" x1="608.3" y1="92" x2="608.3" y2="475" />
+  <text class="axis" x="608.3" y="493" text-anchor="middle">250M</text>
+  <line class="grid" x1="675.0" y1="92" x2="675.0" y2="475" />
+  <text class="axis" x="675.0" y="493" text-anchor="middle">300M</text>
+  <line class="grid" x1="741.7" y1="92" x2="741.7" y2="475" />
+  <text class="axis" x="741.7" y="493" text-anchor="middle">350M</text>
+  <line class="grid" x1="808.3" y1="92" x2="808.3" y2="475" />
+  <text class="axis" x="808.3" y="493" text-anchor="middle">400M</text>
+  <line class="refline" stroke="#facc15" x1="608.3" y1="82" x2="608.3" y2="475" />
+  <text class="axis" style="fill:#facc15;font-weight:700" x="608.3" y="77" text-anchor="middle">250M</text>
+  <line class="refline" stroke="#fb923c" x1="675.0" y1="82" x2="675.0" y2="475" />
+  <text class="axis" style="fill:#fb923c;font-weight:700" x="675.0" y="77" text-anchor="middle">300M</text>
+  <line class="refline" stroke="#f43f5e" x1="725.8" y1="82" x2="725.8" y2="475" />
+  <text class="axis" style="fill:#f43f5e;font-weight:700" x="725.8" y="77" text-anchor="middle">338.1M FPS cap</text>
+  <text class="label" x="263" y="109.2" text-anchor="end">Desktop Umber Finch Only (S1 mid)</text>
+  <text class="sublabel" x="263" y="123.2" text-anchor="end">1%–9.9% on assumed 15–50M base</text>
+  <rect x="275" y="101.2" width="3.0" height="20" rx="4" fill="#38bdf8" />
+  <text class="val" x="286.0" y="115.7" text-anchor="start">1.50M (0.15–4.95M)</text>
+  <text class="label" x="263" y="147.5" text-anchor="end">Restrictive Low (baseline)</text>
+  <text class="sublabel" x="263" y="161.5" text-anchor="end">15M desktop + unverified mobile/Summit</text>
+  <rect x="275" y="139.5" width="16.3" height="20" rx="4" fill="#60a5fa" />
+  <text class="val" x="299.3" y="154.0" text-anchor="start">12.19M</text>
+  <text class="label" x="263" y="185.8" text-anchor="end">Desktop-Only Exact Union (S2 mod)</text>
+  <text class="sublabel" x="263" y="199.8" text-anchor="end">U + S − I, zero unverified mobile</text>
+  <rect x="275" y="177.8" width="26.7" height="20" rx="4" fill="#38bdf8" />
+  <text class="val" x="309.7" y="192.2" text-anchor="start">19.50–21.00M</text>
+  <text class="label" x="263" y="224.0" text-anchor="end">Restrictive Moderate (audited)</text>
+  <text class="sublabel" x="263" y="238.0" text-anchor="end">Exact assumptions.csv (replaces 44.4M)</text>
+  <rect x="275" y="216.0" width="54.8" height="20" rx="4" fill="#60a5fa" />
+  <text class="val" x="337.8" y="230.5" text-anchor="start">41.13M</text>
+  <text class="label" x="263" y="262.3" text-anchor="end">Restrictive High (baseline)</text>
+  <text class="sublabel" x="263" y="276.3" text-anchor="end">50M desktop + 78M mobile + 30M Summit</text>
+  <rect x="275" y="254.3" width="115.8" height="20" rx="4" fill="#60a5fa" />
+  <text class="val" x="398.8" y="268.8" text-anchor="start">86.87M</text>
+  <text class="label" x="263" y="300.6" text-anchor="end">13-Day Login-Gated Sift (S4)</text>
+  <text class="sublabel" x="263" y="314.6" text-anchor="end">Hypothetical 13-day login-trigger model</text>
+  <rect x="275" y="292.6" width="120.9" height="20" rx="4" fill="#a78bfa" />
+  <text class="val" x="403.9" y="307.1" text-anchor="start">90.67M</text>
+  <text class="label" x="263" y="338.9" text-anchor="end">Broad Low (Sift union)</text>
+  <text class="sublabel" x="263" y="352.9" text-anchor="end">50% web–mobile overlap</text>
+  <rect x="275" y="330.9" width="238.3" height="20" rx="4" fill="#f59e0b" />
+  <text class="val" x="521.3" y="345.4" text-anchor="start">178.71M</text>
+  <text class="label" x="263" y="377.2" text-anchor="end">Broad Moderate (Sift union)</text>
+  <text class="sublabel" x="263" y="391.2" text-anchor="end">35% web–mobile overlap</text>
+  <rect x="275" y="369.2" width="391.6" height="20" rx="4" fill="#f97316" />
+  <text class="val" x="674.6" y="383.7" text-anchor="start">293.72M</text>
+  <text class="label" x="263" y="415.5" text-anchor="end">Broad High (capped at FPS MAU)</text>
+  <text class="sublabel" x="263" y="429.5" text-anchor="end">1:1 people cap at 338.1M deduplicated</text>
+  <rect x="275" y="407.5" width="450.8" height="20" rx="4" fill="#fb7185" />
+  <text class="val" x="733.8" y="422.0" text-anchor="start">338.10M</text>
+  <text class="label" x="263" y="453.8" text-anchor="end">Broad High (uncapped upper bound)</text>
+  <text class="sublabel" x="263" y="467.8" text-anchor="end">20% overlap; &gt;1 account/person implied</text>
+  <rect x="275" y="445.8" width="516.6" height="20" rx="4" fill="#ef4444" />
+  <text class="val" x="783.6" y="460.3" text-anchor="end">387.42M</text>
+  <text class="foot" x="28" y="522">Source: model.py, assumptions.csv, and findings/antigravity/audit_repro.py (2026-12-31). Hypothetical account equivalents; not measured collection.</text>
+</svg>
