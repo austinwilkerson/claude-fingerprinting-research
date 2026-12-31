@@ -22,3 +22,5 @@ jobs:
         run: python model.py
       - name: Verify Antigravity audit script
         run: python findings/antigravity/audit_repro.py
+      - name: Verify SVG chart generation
+        run: python generate_charts.py
