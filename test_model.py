@@ -23,3 +23,11 @@ class Audit(unittest.TestCase):
             self.assertEqual(union(w, m, D(rate)), D(expected))
         with self.assertRaises(ValueError):
             union(m, w, 1)
+
+    def test_universe_cap(self):
+        # Broad Moderate fits within First Page Sage deduplicated MAU (338.1M)
+        self.assertEqual(union(D("197.43"), D("148.14"), D(".35"), universe=D("338.1")), D("293.721"))
+        # Broad High (387.424M) exceeds 338.1M by 49.324M under a 1:1 cap
+        self.assertEqual(union(D("247"), D("175.53"), D(".20")), D("387.424"))
+        with self.assertRaises(ValueError):
+            union(D("247"), D("175.53"), D(".20"), universe=D("338.1"))
