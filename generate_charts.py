@@ -60,8 +60,8 @@ def build_scenario_spectrum() -> str:
         ("13-Day Login-Gated Sift (S4)", "Hypothetical 13-day login-trigger model", 90.67, "#a78bfa", "90.67M"),
         ("Broad Low (Sift union)", "50% web–mobile overlap", 178.71, "#f59e0b", "178.71M"),
         ("Broad Moderate (Sift union)", "35% web–mobile overlap", 293.72, "#f97316", "293.72M"),
-        ("Broad High (capped at FPS MAU)", "1:1 people cap at 338.1M deduplicated", 338.10, "#fb7185", "338.10M"),
-        ("Broad High (uncapped upper bound)", "20% overlap; >1 account/person implied", 387.42, "#ef4444", "387.42M"),
+        ("November monthly people (ref)", "FPS audience estimate, different unit", 338.10, "#fb7185", "338.10M"),
+        ("Broad High (scenario)", "20% assumed mobile overlap", 387.42, "#ef4444", "387.42M"),
     ]
 
     lines = svg_header(w, h, "Full Spectrum of Modeled Claude Account Exposure")
@@ -78,7 +78,7 @@ def build_scenario_spectrum() -> str:
     refs = [
         (250.0, "#facc15", "250M"),
         (300.0, "#fb923c", "300M"),
-        (338.1, "#f43f5e", "338.1M FPS cap"),
+        (338.1, "#f43f5e", "338.1M people"),
     ]
     for rv, col, rlabel in refs:
         rx = x_of(rv)
@@ -196,8 +196,8 @@ def build_real_world_scale() -> str:
         ("Broad Low (Sift)", 178.7, "#f59e0b", "178.7M — >Half the U.S. population", False),
         ("U.S. Adult Population (ref)", 265.0, "#475569", "265M — Reference benchmark", True),
         ("Broad Moderate (Sift, 35%)", 293.7, "#f97316", "293.7M — Larger than Indonesia (281M)", False),
-        ("United States Population (ref)", 340.0, "#475569", "340M — ~Broad High FPS-capped (338.1M)", True),
-        ("Broad High (Uncapped Upper Bound)", 387.4, "#ef4444", "387.4M — Larger than U.S. + Canada (381M)", False),
+        ("United States Population (ref)", 340.0, "#475569", "340M — ~FPS monthly people (338.1M)", True),
+        ("Broad High (scenario)", 387.4, "#ef4444", "387.4M — Larger than U.S. + Canada (381M)", False),
         ("European Union Population (ref)", 449.0, "#475569", "449M — Reference benchmark", True),
     ]
 

@@ -25,3 +25,11 @@ W and M are assumed Sift counts for web/desktop and mobile respectively. M alrea
 |100%|197.43|
 
 Each additional overlap point removes 1.4814M. Solving p = 1 − (target − W)/M gives about 30.76% for 300M and 64.51% for 250M. Smaller p gives larger totals. If mobile coverage is zero, only W remains. Neither W nor M is measured. With a common universe N, the intersection must be at least max(0, W + M − N).
+
+## Shared population check
+
+Run `python model.py` to reproduce the unchanged CSV. Use `python model.py --population-m 400` to test all rows against an illustrative population of 400 million accounts. The check includes the desktop base, restrictive union, broad union and 50% sensitivity column. Invalid input stops the run before any CSV is emitted. To test one pair, use `union(web, mobile, overlap, universe=N)` with consistent units and observation windows.
+
+For the high row, a hypothetical N of 338.1M requires at least 84.43M shared accounts. The model assumes 35.106M. Therefore `python model.py --population-m 338.1` should fail on high. Antigravity’s S6 separately displays the smaller of the estimate and the cap. Clipping cannot reconcile those memberships. November monthly people are not a measured account limit.
+
+For the restrictive heuristic, the union must lie between the largest group and the smaller of the gross sum and N. Passing these bounds cannot establish actual overlap or validate deployment assumptions.

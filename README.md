@@ -12,7 +12,7 @@ In late December 2026, security researchers uncovered hidden device-checking cod
 
 - **What is confirmed:** [Anthropic disclosed](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) that a first-party desktop fraud-prevention test (nicknamed **Umber Finch**) ran from **December 15–27, 2026** on **fewer than 10%** of Free, Pro, Max, and Ultra accounts using Claude Desktop—excluding Team, Enterprise, API accounts, terminal Claude Code, and Claude for Government. Anthropic also acknowledged related mobile test code on iOS and Android, disabled the tests, announced deletion of the collected data, and shipped updates removing the desktop code.
 - **Why much larger numbers (up to 387M) exist:** Separate from that 13-day test, Anthropic lists [**Sift**](https://trust.anthropic.com/subprocessors) as a standing third-party fraud-detection subprocessor across **all products except Claude for Government**. If Sift runs across nearly all web, desktop, and mobile accounts with low overlap between web and mobile users, modeled totals reach **293.72M** (Broad Moderate) and up to **387.42M** (Broad High).
-- **The Broad High upper bound (`387.42M`):** This high-end scenario is **hypothetical and not empirically measured** (no scenario in this repository carries an assigned probability), and represents an upper-bound scenario under specific assumptions—namely, near-universal standing Sift coverage across web/desktop and mobile, low cross-platform overlap (`20%`, close to the `21%–31%` overlap implied by First Page Sage's own user table), and multi-account usage pushing total accounts above First Page Sage's `338.1M` deduplicated monthly *people* estimate. If capped 1:1 at First Page Sage's `338.1M` deduplicated people universe, the upper bound is **338.10M**.
+- **How to read Broad High.** The largest modeled result is **387.42M**. No scenario has an assigned probability. First Page Sage estimates **338.1M people** active in November. Treating that number as a common account limit would make Broad High impossible under its stated overlap. The [population check](METHODOLOGY.md#shared-population-check) rejects the row. The alternative S6 calculation separately illustrates clipping to that limit.
 - **Why totals swing so widely:** No public source measures (1) how many Claude accounts exist on desktop vs. mobile, (2) what fraction of mobile sessions actually trigger Sift, or (3) how many people use Claude on both web/desktop and mobile. Changing those unmeasured assumptions shifts the modeled total from **single-digit millions** to **nearly 390 million**.
 
 ---
@@ -40,7 +40,7 @@ All figures below are **hypothetical account equivalents in millions** (rounded 
 |---|---:|---:|---|
 | **Low** | **12.19** | **178.71** | Smaller desktop base (`15M`) or partial Sift coverage (~59% web, ~66% mobile) with 50% web–mobile overlap. |
 | **Moderate** | **41.13** | **293.72** | Mid-range desktop/mobile inputs (`30M` desktop) or high Sift coverage (~92% web, ~95% mobile) with 35% web–mobile overlap (`271.50M` at 50% overlap; `249.28M` at 65% overlap). |
-| **High (Upper Bound)** | **86.87** | **387.42** *(338.10 capped)* | **Prominent upper bound:** Broad High (`387.42M`) combines high standing Sift reach (`247M` web/desktop, `175.53M` mobile) with low `20%` overlap—supported if multi-account usage exceeds 1 account per person and Sift fires nearly universally, though exceeding First Page Sage's `338.1M` deduplicated monthly *people* estimate by `+49.32M`. |
+| **High** | **86.87** | **387.42** | With 247M web/desktop and 175.53M mobile accounts and 20% mobile overlap, the union exceeds a hypothetical 338.1M population by 49.324M. |
 
 ### Additional Independent Stress-Test Scenarios (`findings/antigravity/`)
 
@@ -65,8 +65,8 @@ Large numbers like "41 million" or "387 million" are hard to picture in the abst
 | **Hypothetical 13-Day Login-Gated Sift (`S4`)** | **90.67M** | Larger than **Germany** (~84M); roughly **1 in 4** people in the U.S. |
 | **Broad Low (Sift union)** | **178.71M** | More than **half the population of the United States** (~340M) |
 | **Broad Moderate (Sift, 35% overlap)** | **293.72M** | Larger than **Indonesia** (~281M) and larger than the entire **U.S. adult population** (~265M) |
-| **Broad High (capped at FPS MAU)** | **338.10M** | Roughly **every person in the United States** (~340M) |
-| **Broad High (uncapped upper bound)** | **387.42M** | Larger than the **United States + Canada combined** (~381M), or **~86% of the European Union** (~449M) |
+| **November monthly people (reference)** | **338.10M** | Roughly **every person in the United States** (~340M) |
+| **Broad High (scenario)** | **387.42M** | Larger than the **United States + Canada combined** (~381M), or **~86% of the European Union** (~449M) |
 
 ---
 
@@ -120,7 +120,7 @@ No external dependencies—just Python 3.10+ from the repository root:
 python model.py                              # Recompute baseline scenarios from assumptions.csv
 python findings/antigravity/audit_repro.py   # Recompute 44.4M forensics, 2D grids, S2 & S4
 python generate_charts.py                    # Regenerate SVG charts in charts/
-python -m unittest -v                        # Run full suite (baseline + Antigravity regression tests)
+python -m unittest -v                        # Run full suite (baseline, population bounds and Antigravity regressions)
 ```
 
 Compare [scenario inputs (`assumptions.csv`)](assumptions.csv) and [exact baseline outputs (`results.csv`)](results.csv). Independent research project, unaffiliated with Anthropic.

@@ -6,6 +6,10 @@ All deployment rates, eligible bases, platform counts and duplication adjustment
 
 One person can operate several accounts, an account can span devices, and installations can repeat on the same device. No device multiplier is validated. A login request may precede any account association.
 
+## Sensitivity and missing evidence
+
+The restrictive inputs approximate a 55/45 Android and iOS split without enrollment data. Zero Glistening Summit transmissions remain possible. Desktop Sift observations do not establish native mobile reach. The [alternative login model](findings/antigravity/2026-12-31.md) yields 90.671M under assumed triggers and a hypothetical 13-day window. Counting grid cells above a threshold does not give a probability.
+
 ## Headline review
 
 Neither 300M fingerprinted accounts nor a graphic suggesting over 250M is defensible as an empirical takeaway. Both thresholds depend on assumed coverage and overlap. The desktop percentage concerns one test. It supplies no evidence of undisclosed mass collection.
