@@ -179,7 +179,7 @@ def main():
         )
 
     print("\n=== 7. COMPETING SCENARIOS SUMMARY ===")
-    # S1: Confirmed first-party disclosure ceiling (Desktop Umber Finch only, 15-50M desktop base * <10%)
+    # S1: Modeled Desktop Umber Finch only (hypothetical desktop base 15-50M * assumed 1%-9.9% within vendor's <10% rate)
     s1_low, s1_mid, s1_high = D("15") * D("0.01"), D("30") * D("0.05"), D("50") * D("0.099")
     # S2: Restrictive evidence-weighted (Summit=0, mobile unverified=0; Desktop Umber + Desktop Sift 35-65%)
     s2_low = (D("15") * D("0.01") + D("15") * D("0.35")) * D("0.80")
@@ -187,7 +187,7 @@ def main():
     s2_high = (D("50") * D("0.099") + D("50") * D("0.90")) * D("0.55")
     # S3: Restrictive baseline (audited exact)
     s3_low, s3_mid, s3_high = D("12.188"), D("41.1255"), D("86.8725")
-    # S4: 13-day window login-gated Sift (0.70 active window * FPS, 50% web login, 30% mobile login, 5% dual-OS, p=50%)
+    # S4: Hypothetical 13-day login-gated Sift (0.70 active window * FPS, 50% web login, 30% mobile login, 5% illustrative dual-OS, p=50%)
     w_s4 = fps_web * D("0.70") * D("0.50")
     m_s4 = fps_mob * D("0.70") * D("0.95") * D("0.30")
     s4_mid = union(w_s4, m_s4, D("0.50"))
@@ -197,12 +197,12 @@ def main():
     s6_uncapped = union(D("247"), D("175.53"), D("0.20"))
     s6_capped = min(s6_uncapped, fps_dedup)
 
-    print(f"S1 (Confirmed Desktop Umber Finch only):       {r2(s1_low)}M – {r2(s1_mid)}M – {r2(s1_high)}M")
-    print(f"S2 (Evidence-weighted restrictive, Desk only): {r2(s2_low)}M – {r2(s2_mid)}M – {r2(s2_high)}M")
-    print(f"S3 (Repo restrictive audited):                 {r2(s3_low)}M – {r2(s3_mid)}M – {r2(s3_high)}M")
-    print(f"S4 (13-day login-gated Sift, W={r2(w_s4)}, M={r2(m_s4)}, p=50%): {r2(s4_mid)}M")
-    print(f"S5 (Repo broad moderate, p=65/50/35%):         {r2(s5_65)}M – {r2(s5_50)}M – {r2(s5_35)}M")
-    print(f"S6 (Broad high uncapped vs FPS cap 338.1M):    {r2(s6_uncapped)}M -> capped at {r2(s6_capped)}M (violation +{r2(s6_uncapped - fps_dedup)}M)")
+    print(f"S1 (Modeled Desktop Umber Finch only, <10% rate on hypothetical base): {r2(s1_low)}M – {r2(s1_mid)}M – {r2(s1_high)}M")
+    print(f"S2 (Evidence-weighted restrictive, Desk only):                         {r2(s2_low)}M – {r2(s2_mid)}M – {r2(s2_high)}M")
+    print(f"S3 (Repo restrictive audited):                                         {r2(s3_low)}M – {r2(s3_mid)}M – {r2(s3_high)}M")
+    print(f"S4 (Hypothetical 13-day login-gated Sift, W={r2(w_s4)}, M={r2(m_s4)}, p=50%): {r2(s4_mid)}M")
+    print(f"S5 (Repo broad moderate, p=65/50/35%):                                 {r2(s5_65)}M – {r2(s5_50)}M – {r2(s5_35)}M")
+    print(f"S6 (Broad high uncapped vs FPS cap 338.1M):                            {r2(s6_uncapped)}M -> capped at {r2(s6_capped)}M (violation +{r2(s6_uncapped - fps_dedup)}M)")
 
 
 if __name__ == "__main__":
